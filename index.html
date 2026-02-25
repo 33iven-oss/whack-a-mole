@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="打地鼠">
+    <meta name="theme-color" content="#667eea">
+    <meta name="description" content="打地鼠遊戲 - 30秒快速遊戲，隨機地鼠，難度遞增，連擊系統">
+    <title>打地鼠遊戲 - Whack A Mole</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="game-wrapper">
+            <!-- 難度選擇面板 -->
+            <div class="difficulty-panel" id="difficultyPanel">
+                <div class="difficulty-content">
+                    <h2>選擇難度</h2>
+                    <div class="difficulty-buttons">
+                        <button class="btn btn-difficulty" data-difficulty="easy" type="button">
+                            <span class="difficulty-name">簡單</span>
+                            <span class="difficulty-desc">地鼠停留 1000ms</span>
+                        </button>
+                        <button class="btn btn-difficulty" data-difficulty="normal" type="button">
+                            <span class="difficulty-name">一般</span>
+                            <span class="difficulty-desc">地鼠停留 600ms</span>
+                        </button>
+                        <button class="btn btn-difficulty" data-difficulty="hard" type="button">
+                            <span class="difficulty-name">困難</span>
+                            <span class="difficulty-desc">地鼠停留 400ms</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 遊戲容器 -->
+            <div class="game-container" style="display: none;">
+                <!-- 頂部資訊欄 -->
+                <div class="game-header">
+                    <div class="score-box">
+                        <span class="label">分數</span>
+                        <span class="value" id="score">0</span>
+                    </div>
+                    <div class="combo-box">
+                        <span class="label">連擊</span>
+                        <span class="value" id="combo">0</span>
+                    </div>
+                    <div class="timer-box">
+                        <span class="label">時間</span>
+                        <span class="value" id="timer">30</span>
+                    </div>
+                </div>
+
+                <!-- 遊戲板面 -->
+                <div class="game-board">
+                    <div class="hole" data-hole="0" tabindex="0"></div>
+                    <div class="hole" data-hole="1" tabindex="0"></div>
+                    <div class="hole" data-hole="2" tabindex="0"></div>
+                    <div class="hole" data-hole="3" tabindex="0"></div>
+                    <div class="hole" data-hole="4" tabindex="0"></div>
+                    <div class="hole" data-hole="5" tabindex="0"></div>
+                    <div class="hole" data-hole="6" tabindex="0"></div>
+                    <div class="hole" data-hole="7" tabindex="0"></div>
+                    <div class="hole" data-hole="8" tabindex="0"></div>
+                </div>
+
+                <!-- 遊戲控制區 -->
+                <div class="game-footer">
+                    <button class="btn btn-primary" id="startBtn" type="button">開始遊戲</button>
+                    <button class="btn btn-secondary" id="resetBtn" type="button" style="display: none;">再玩一次</button>
+                </div>
+
+                <!-- 結果面板 -->
+                <div class="result-panel" id="resultPanel" style="display: none;" role="dialog" aria-modal="true">
+                    <div class="result-content">
+                        <h2>遊戲結束</h2>
+                        <div class="final-score">
+                            <span class="label">最終分數</span>
+                            <span class="score" id="finalScore">0</span>
+                        </div>
+                        <div class="final-combo">
+                            <span class="label">最高連擊</span>
+                            <span class="combo" id="finalCombo">0</span>
+                        </div>
+                        <div class="high-score-info" id="highScoreInfo"></div>
+                        <button class="btn btn-primary" id="playAgainBtn" type="button">再玩一次</button>
+                        <button class="btn btn-secondary" id="changeDifficultyBtn" type="button">更換難度</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
